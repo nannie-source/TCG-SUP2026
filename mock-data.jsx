@@ -1,0 +1,238 @@
+// MockData.jsx — sample requests, customer, analysis data
+
+const REQUESTS = [
+  {
+    id: "69-000246",
+    onlineId: "O69000086",
+    customer: "นางสาวบุคคลธรรมดา ทดสอบ02",
+    citizenId: "3-8900-81465-94-4",
+    product: "PGS11 บสย. SMEs PICK-UP",
+    bank: "TLT — ทิสโก้",
+    submittedAt: "23/03/2569",
+    amount: 8_500_000,
+    tier: "20M",
+    status: "pending",
+    sla: { dueIn: "4 ชม.", remaining: 0.4 },
+    analyst: "เด็จ หอมหวล",
+    risk: "medium",
+    flags: ["AML ผ่าน", "SGL 2 รายการ"],
+    industry: "การปลูกข้าว",
+    isicCode: "A011120",
+    received: "23/03/2569 13:36",
+    aiAlert: null,
+  },
+  {
+    id: "69-000247",
+    onlineId: "O69000087",
+    customer: "บริษัท สยามเฟรช เซอร์วิส จำกัด",
+    citizenId: "0105556012345",
+    product: "PGS11 บสย. SMEs โครงการรัฐ",
+    bank: "KBANK — กสิกรไทย",
+    submittedAt: "23/03/2569",
+    amount: 18_200_000,
+    tier: "20M",
+    status: "pending",
+    sla: { dueIn: "1 ชม. 20 น.", remaining: 0.12 },
+    analyst: "ปริยา จันทร์เพ็ญ",
+    risk: "high",
+    flags: ["ตรวจสอบ Fraud", "AML watch"],
+    industry: "ขนส่งสินค้า",
+    isicCode: "H493200",
+    received: "23/03/2569 09:12",
+    aiAlert: "เอกสารงบการเงิน 3 หน้า มีการแก้ไขด้วยมือ",
+  },
+  {
+    id: "69-000248",
+    onlineId: "O69000088",
+    customer: "ห้างหุ้นส่วนจำกัด ทรัพย์เจริญพืชผล",
+    citizenId: "0103559007890",
+    product: "PGS11 บสย. SMEs Quick LG",
+    bank: "BBL — กรุงเทพ",
+    submittedAt: "22/03/2569",
+    amount: 25_000_000,
+    tier: "30M",
+    status: "pending",
+    sla: { dueIn: "1 วัน 2 ชม.", remaining: 0.7 },
+    analyst: "เด็จ หอมหวล",
+    risk: "low",
+    flags: ["AML ผ่าน", "SGL ผ่าน"],
+    industry: "ค้าผลผลิตเกษตร",
+    isicCode: "G463100",
+    received: "22/03/2569 16:08",
+    aiAlert: null,
+  },
+  {
+    id: "69-000249",
+    onlineId: "O69000089",
+    customer: "บริษัท เมโทรเลเบล โซลูชั่น จำกัด",
+    citizenId: "0105560034567",
+    product: "PGS11 บสย. SMEs Direct",
+    bank: "SCB — ไทยพาณิชย์",
+    submittedAt: "22/03/2569",
+    amount: 28_750_000,
+    tier: "30M",
+    status: "pending",
+    sla: { dueIn: "8 ชม.", remaining: 0.5 },
+    analyst: "สุทธิชัย เพ็ชสาน",
+    risk: "medium",
+    flags: ["SGL 1 รายการ"],
+    industry: "ผลิตฉลากบรรจุภัณฑ์",
+    isicCode: "C181200",
+    received: "22/03/2569 11:45",
+    aiAlert: null,
+  },
+  {
+    id: "69-000250",
+    onlineId: "O69000090",
+    customer: "บริษัท นอร์ทเทิร์น แมชชีเนอรี่ จำกัด",
+    citizenId: "0105557009876",
+    product: "PGS11 บสย. SMEs โครงการรัฐ",
+    bank: "BAY — กรุงศรี",
+    submittedAt: "21/03/2569",
+    amount: 42_000_000,
+    tier: "40M+",
+    status: "pending",
+    sla: { dueIn: "2 วัน 4 ชม.", remaining: 0.85 },
+    analyst: "ปริยา จันทร์เพ็ญ",
+    risk: "high",
+    flags: ["ตรวจสอบ Fraud", "ระงับชั่วคราว"],
+    industry: "ผลิตเครื่องจักรกลการเกษตร",
+    isicCode: "C282500",
+    received: "21/03/2569 10:24",
+    aiAlert: "ลายเซ็นต์ผู้มีอำนาจไม่ตรงกับฐานข้อมูล (เชื่อมั่น 78%)",
+  },
+  {
+    id: "69-000251",
+    onlineId: "O69000091",
+    customer: "บริษัท เซเว่นไรซ์ มิลส์ จำกัด",
+    citizenId: "0105558022334",
+    product: "PGS11 บสย. SMEs Plus",
+    bank: "TTB — ทหารไทยธนชาต",
+    submittedAt: "21/03/2569",
+    amount: 55_000_000,
+    tier: "40M+",
+    status: "pending",
+    sla: { dueIn: "1 วัน 8 ชม.", remaining: 0.6 },
+    analyst: "เด็จ หอมหวล",
+    risk: "medium",
+    flags: ["AML ผ่าน", "SGL 3 รายการ"],
+    industry: "โรงสีข้าว",
+    isicCode: "C106100",
+    received: "21/03/2569 14:30",
+    aiAlert: null,
+  },
+  {
+    id: "69-000252",
+    onlineId: "O69000092",
+    customer: "นายสุชาติ พิพัฒน์วงศ์ (ร้านสุชาติพานิช)",
+    citizenId: "1-8901-23456-78-9",
+    product: "PGS11 บสย. SMEs Micro",
+    bank: "GHB — อาคารสงเคราะห์",
+    submittedAt: "23/03/2569",
+    amount: 4_500_000,
+    tier: "20M",
+    status: "pending",
+    sla: { dueIn: "2 ชม.", remaining: 0.2 },
+    analyst: "วิเชียร ตั้งใจ",
+    risk: "low",
+    flags: ["AML ผ่าน"],
+    industry: "ค้าปลีกเครื่องเขียน",
+    isicCode: "G477300",
+    received: "23/03/2569 11:00",
+    aiAlert: null,
+  },
+];
+
+// 12 ประการ — Standard credit analysis checklist
+const TWELVE_ANALYSIS = [
+  { id: 1, title: "วัตถุประสงค์การกู้ (Purpose)", status: "pass", note: "ขอวงเงินเพื่อขยายโรงสีข้าวและซื้อเครื่องจักร เป็นการลงทุนที่สอดคล้องกับธุรกิจหลัก", weight: 8 },
+  { id: 2, title: "ลักษณะธุรกิจและอุตสาหกรรม (Business)", status: "pass", note: "อุตสาหกรรมโรงสีข้าวขนาดกลาง อยู่ในกลุ่มที่ บสย. สนับสนุน รหัส ISIC C106100", weight: 9 },
+  { id: 3, title: "คุณสมบัติผู้ขอ (Character)", status: "pass", note: "ดำเนินธุรกิจมามากกว่า 12 ปี ผู้บริหารมีประสบการณ์ในอุตสาหกรรม", weight: 9 },
+  { id: 4, title: "ความสามารถในการชำระหนี้ (Capacity)", status: "warn", note: "DSCR 1.18x ต่ำกว่าเกณฑ์ 1.25x แต่กระแสเงินสดมีแนวโน้มดีขึ้น", weight: 6 },
+  { id: 5, title: "เงินทุนของกิจการ (Capital)", status: "pass", note: "D/E ratio 1.4 ส่วนของผู้ถือหุ้นเพิ่มขึ้นต่อเนื่อง 3 ปี", weight: 8 },
+  { id: 6, title: "หลักประกัน (Collateral)", status: "pass", note: "ที่ดินพร้อมสิ่งปลูกสร้าง ประเมินรวม 38 ล้านบาท LTV 65%", weight: 7 },
+  { id: 7, title: "เงื่อนไขทั่วไป (Conditions)", status: "pass", note: "เศรษฐกิจในภูมิภาคขยายตัว ความต้องการข้าวในประเทศคงตัว", weight: 7 },
+  { id: 8, title: "ผลประกอบการย้อนหลัง (Performance)", status: "pass", note: "รายได้เติบโตเฉลี่ย 11% ต่อปี กำไรสุทธิเพิ่มขึ้นทุกปี", weight: 8 },
+  { id: 9, title: "ประวัติเครดิต (Credit History)", status: "warn", note: "NCB: เคยล่าช้า 30 วัน 1 ครั้งเมื่อปี 2566 ปัจจุบันชำระปกติ", weight: 6 },
+  { id: 10, title: "ความเสี่ยงด้านสิ่งแวดล้อม/สังคม (ESG)", status: "pass", note: "มีระบบบำบัดน้ำเสีย ผ่านมาตรฐาน GMP", weight: 7 },
+  { id: 11, title: "การวิเคราะห์ Sensitivity", status: "warn", note: "หากราคาข้าวลดลง 10% DSCR จะลดเหลือ 0.95x", weight: 5 },
+  { id: 12, title: "สรุปและความเห็น (Recommendation)", status: "pending", note: "รอการพิจารณาขั้นสุดท้ายจากผู้อนุมัติ", weight: null },
+];
+
+const SGL_ITEMS = [
+  { id: "SGL-2566-00121", date: "15/06/2566", amount: 12_000_000, bank: "KBANK", product: "PGS9", status: "active", balance: 8_400_000 },
+  { id: "SGL-2567-00342", date: "22/01/2567", amount: 5_500_000, bank: "BBL", product: "PGS10", status: "active", balance: 4_120_000 },
+  { id: "SGL-2568-00088", date: "08/03/2568", amount: 3_000_000, bank: "SCB", product: "PGS11", status: "completed", balance: 0 },
+];
+
+const AML_CHECKS = [
+  { id: 1, name: "Sanctions List (UN, OFAC, EU)", status: "pass", lastChecked: "23/03/2569 13:36" },
+  { id: 2, name: "PEP — Politically Exposed Persons", status: "pass", lastChecked: "23/03/2569 13:36" },
+  { id: 3, name: "Adverse Media", status: "warn", lastChecked: "23/03/2569 13:36", detail: "พบข่าวเชิงลบ 2 รายการ — รอการตรวจสอบ" },
+  { id: 4, name: "ภายใน Watchlist บสย.", status: "pass", lastChecked: "23/03/2569 13:36" },
+  { id: 5, name: "AMLO Database", status: "pass", lastChecked: "23/03/2569 13:36" },
+  { id: 6, name: "ความเสี่ยงประเทศต้นทาง/ปลายทาง", status: "pass", lastChecked: "23/03/2569 13:36" },
+];
+
+const FINANCIAL_DATA = {
+  revenue: [
+    { year: "2565", value: 142, growth: null },
+    { year: "2566", value: 158, growth: 11.3 },
+    { year: "2567", value: 178, growth: 12.7 },
+    { year: "2568", value: 195, growth: 9.6 },
+  ],
+  netProfit: [
+    { year: "2565", value: 8.2 },
+    { year: "2566", value: 10.5 },
+    { year: "2567", value: 13.1 },
+    { year: "2568", value: 14.8 },
+  ],
+  ratios: [
+    { name: "อัตรากำไรขั้นต้น (GP%)", value: "22.4%", trend: "up", note: "+0.8 จากปีก่อน" },
+    { name: "อัตรากำไรสุทธิ (NP%)", value: "7.6%", trend: "up", note: "+0.2 จากปีก่อน" },
+    { name: "ROA", value: "11.2%", trend: "up", note: "+1.4 จากปีก่อน" },
+    { name: "ROE", value: "18.5%", trend: "up", note: "+2.1 จากปีก่อน" },
+    { name: "D/E Ratio", value: "1.4x", trend: "down", note: "ลดจาก 1.6 เมื่อปีก่อน" },
+    { name: "DSCR", value: "1.18x", trend: "warn", note: "ต่ำกว่าเกณฑ์ 1.25x" },
+    { name: "Current Ratio", value: "1.85x", trend: "up", note: "สภาพคล่องดี" },
+    { name: "Inventory Turnover", value: "6.2x", trend: "up", note: "หมุนเร็วขึ้น" },
+  ],
+};
+
+const DOCUMENTS = [
+  { id: 1, name: "ใบคำขอค้ำประกัน (อ.16-1)", pages: 4, size: "1.2 MB", status: "verified", category: "ใบคำขอ", uploaded: "23/03/2569 13:36" },
+  { id: 2, name: "สำเนาบัตรประชาชนผู้มีอำนาจ", pages: 2, size: "640 KB", status: "verified", category: "ตัวบุคคล", uploaded: "23/03/2569 13:36" },
+  { id: 3, name: "สำเนาทะเบียนบ้าน", pages: 1, size: "210 KB", status: "verified", category: "ตัวบุคคล", uploaded: "23/03/2569 13:36" },
+  { id: 4, name: "หนังสือรับรองบริษัท (DBD)", pages: 3, size: "880 KB", status: "verified", category: "นิติบุคคล", uploaded: "23/03/2569 13:36" },
+  { id: 5, name: "งบการเงิน ปี 2566", pages: 18, size: "4.4 MB", status: "ai-flag", category: "การเงิน", uploaded: "23/03/2569 13:36", aiNote: "ภาพสแกนเอียง — AI ปรับให้แล้ว" },
+  { id: 6, name: "งบการเงิน ปี 2567", pages: 22, size: "5.1 MB", status: "ai-flag", category: "การเงิน", uploaded: "23/03/2569 13:36", aiNote: "ตัวเลขในหน้า 12 อ่านไม่ชัด — ความเชื่อมั่น 84%" },
+  { id: 7, name: "งบการเงิน ปี 2568", pages: 24, size: "5.8 MB", status: "verified", category: "การเงิน", uploaded: "23/03/2569 13:36" },
+  { id: 8, name: "Bank Statement 12 เดือน", pages: 144, size: "12.3 MB", status: "verified", category: "การเงิน", uploaded: "23/03/2569 13:36" },
+  { id: 9, name: "หนังสือมอบอำนาจ", pages: 1, size: "180 KB", status: "verified", category: "นิติบุคคล", uploaded: "23/03/2569 13:36" },
+  { id: 10, name: "สัญญาเช่าโรงงาน", pages: 8, size: "2.1 MB", status: "verified", category: "หลักประกัน", uploaded: "23/03/2569 13:36" },
+  { id: 11, name: "เอกสารประเมินหลักประกัน", pages: 12, size: "3.7 MB", status: "verified", category: "หลักประกัน", uploaded: "23/03/2569 13:36" },
+  { id: 12, name: "Project Proposal", pages: 6, size: "1.4 MB", status: "verified", category: "อื่น ๆ", uploaded: "23/03/2569 13:36" },
+];
+
+const TIMELINE = [
+  { time: "23/03/2569 13:36", actor: "ระบบ", event: "รับใบคำขอจากธนาคาร TLT", icon: "inbox", tone: "info" },
+  { time: "23/03/2569 13:38", actor: "ระบบ AI", event: "ตรวจสอบเอกสารอัตโนมัติ — ผ่าน 11/12 รายการ", icon: "ai", tone: "info" },
+  { time: "23/03/2569 13:40", actor: "ระบบ", event: "ตรวจสอบ Screening (KYC, AML) — ผ่านเกณฑ์", icon: "shield", tone: "ok" },
+  { time: "23/03/2569 13:42", actor: "ระบบ", event: "คำนวณคะแนน Scoring — Grade B+ (78/100)", icon: "chart", tone: "ok" },
+  { time: "23/03/2569 14:05", actor: "เด็จ หอมหวล", event: "เริ่มพิจารณาใบคำขอ", icon: "user", tone: "info" },
+  { time: "23/03/2569 16:20", actor: "เด็จ หอมหวล", event: "บันทึกความเห็น: เสนอให้อนุมัติ", icon: "edit", tone: "info" },
+  { time: "ปัจจุบัน", actor: "วิรัตน์ เจริญพัฒน์", event: "อยู่ระหว่างพิจารณาขั้นสุดท้าย", icon: "clock", tone: "warn" },
+];
+
+window.REQUESTS = REQUESTS;
+window.TWELVE_ANALYSIS = TWELVE_ANALYSIS;
+window.SGL_ITEMS = SGL_ITEMS;
+window.AML_CHECKS = AML_CHECKS;
+window.FINANCIAL_DATA = FINANCIAL_DATA;
+window.DOCUMENTS = DOCUMENTS;
+window.TIMELINE = TIMELINE;
+
+window.formatTHB = (n) => {
+  if (n >= 1_000_000) return (n / 1_000_000).toLocaleString('th-TH', { maximumFractionDigits: 2 }) + " ล้าน";
+  return n.toLocaleString('th-TH');
+};

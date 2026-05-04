@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<title>TCG · ระบบพิจารณาคำค้ำประกัน</title>
+<meta name="viewport" content="width=1440" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="icons.jsx"></script>
+<script type="text/babel" src="mock-data.jsx"></script>
+<script type="text/babel" src="shell.jsx"></script>
+<script type="text/babel" src="screen-inbox.jsx"></script>
+<script type="text/babel" src="screen-review-header.jsx"></script>
+<script type="text/babel" src="screen-review-tabs.jsx"></script>
+<script type="text/babel" src="screen-review.jsx"></script>
+<script type="text/babel" src="screen-fraud.jsx"></script>
+<script type="text/babel" src="screen-docs.jsx"></script>
+
+<script type="text/babel">
+const App = () => {
+  const [screen, setScreen] = React.useState("inbox");
+  const [activeRequest, setActiveRequest] = React.useState(null);
+  const [extras, setExtras] = React.useState({});
+
+  const navigate = (s, e = {}) => {
+    setScreen(s);
+    if (e.request) setActiveRequest(e.request);
+    setExtras(e);
+    window.scrollTo(0, 0);
+  };
+
+  const openRequest = (r) => {
+    setActiveRequest(r);
+    setScreen("review");
+    window.scrollTo(0, 0);
+  };
+
+  const sidebarActive =
+    screen === "review" ? "review" :
+    screen === "fraud" ? "fraud" :
+    screen === "docs" ? "review" :
+    screen;
+
+  const onSidebarNav = (id) => {
+    if (id === "inbox") setScreen("inbox");
+    else if (id === "review" && activeRequest) setScreen("review");
+    else if (id === "fraud") {
+      setActiveRequest(activeRequest || REQUESTS[4]);
+      setScreen("fraud");
+      setExtras({ request: activeRequest || REQUESTS[4], mode: "fraud" });
+    }
+    else setScreen(id);
+  };
+
+  let crumbs = ["หน้าหลัก"];
+  if (screen === "inbox") crumbs = ["หน้าหลัก", "Inbox ผู้อนุมัติ"];
+  else if (screen === "review") crumbs = ["หน้าหลัก", "Inbox", "พิจารณาคำขอ " + activeRequest?.id];
+  else if (screen === "fraud") crumbs = ["หน้าหลัก", "พิจารณาคำขอ", "ตรวจสอบ Fraud"];
+  else if (screen === "docs") crumbs = ["หน้าหลัก", "พิจารณาคำขอ", "เอกสาร"];
+
+  return (
+    <div className="app">
+      <Sidebar active={sidebarActive} onNavigate={onSidebarNav} inboxCount={REQUESTS.length} />
+      <div className="main">
+        <Topbar crumbs={crumbs} />
+        {screen === "inbox" && <InboxScreen onOpenRequest={openRequest} />}
+        {screen === "review" && activeRequest && (
+          <ReviewScreen request={activeRequest} onBack={() => setScreen("inbox")} onNavigate={navigate} />
+        )}
+        {screen === "fraud" && (
+          <FraudScreen request={activeRequest || REQUESTS[4]} mode={extras.mode || "fraud"} onBack={() => setScreen("review")} onNavigate={navigate} />
+        )}
+        {screen === "docs" && (
+          <DocsScreen request={activeRequest} doc={extras.doc} onBack={() => setScreen("review")} />
+        )}
+        {!["inbox", "review", "fraud", "docs"].includes(screen) && (
+          <div className="page">
+            <div className="card" style={{ padding: 60, textAlign: "center" }}>
+              <h2>หน้านี้อยู่ในระหว่างพัฒนา</h2>
+              <p className="muted">หน้าหลักของ prototype นี้คือ Inbox ผู้อนุมัติ และ การพิจารณาคำขอ</p>
+              <button className="btn btn--primary" onClick={() => setScreen("inbox")} style={{ marginTop: 12 }}>
+                กลับไป Inbox
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
